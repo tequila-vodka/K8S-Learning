@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: parallel-job
+spec:
+  completions: 6
+  parallelism: 2  # runs parallely 2 jobs at once, but for sequence use indexing.
+  template:
+    metadata:
+      labels:
+        app: parallel-job
+    spec: 
+      restartPolicy: Never
+      containers:
+      - name: parallel-container
+        image: busybox:1.36
+        command:
+          - sh
+          - -c
+          - |
+            echo "processing the task"
+            sleep 10
+            echo "completed task host: ${hostname}"
+

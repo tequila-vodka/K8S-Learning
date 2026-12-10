@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: completion-job
+spec:
+  completions: 3
+  template:
+    metadata:
+      labels:
+        app: completion-job
+    spec: 
+      restartPolicy: Never
+      containers:
+      - name: completion-container
+        image: busybox:1.36
+        command:
+          - sh
+          - -c
+          - |
+            echo "processing the task"
+            sleep 5
+            echo "completed task"
