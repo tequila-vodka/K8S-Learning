@@ -646,5 +646,3 @@ If this helped you learn Kubernetes, please support the channel:
 - 📺 **[Subscribe on YouTube](https://www.youtube.com/shubhamgourtech?sub_confirmation=1)** for more free DevOps and cloud courses
 - 💼 **[Connect on LinkedIn](https://www.linkedin.com/in/theshubhamgour/)**
 - 📸 **[Follow on Instagram](https://www.instagram.com/theshubhamgour/)**
-
-#theshubhamgour #shubhamgour
