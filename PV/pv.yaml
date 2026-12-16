@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: use-pv
+spec:
+  capacity:
+    storage: 1Gi
+  volumeMode: Filesystem        # Filesystem and Block
+  accessModes: 
+  - ReadWriteOnce               # Type of Access mode
+  persistentVolumeReclaimPolicy: Retain        # Keep the storage resource avail even after the claim is deleted.
+  storageClassName: manual       
+  hostPath: 
+    path: /data/pv
+    type: Directory        # create dir if doesnt exits
+
+
