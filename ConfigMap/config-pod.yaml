@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-pod
+spec:
+  containers:
+    - name: application
+      image: busybox
+      command:
+        - sh
+        - -c 
+        - sleep 3600
+      env:                #define envs
+        - name: APP_ENV
+          valueFrom: 
+            configMapKeyRef:     #read from the value from another k8s object
+              name: app-config   #search for app-config
+              key: APP_ENV 
+        - name: APP_NAME
+          valueFrom: 
+            configMapKeyRef:
+              name: app-config
+              key: APP_NAME 
